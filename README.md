@@ -50,7 +50,7 @@
 
 - **Files and Folders**: เมื่อให้อ่านไฟล์ใน Desktop, Documents หรือ Downloads
 - **Accessibility** และ **Screen Recording**: เมื่อให้ควบคุมแอปอื่นบนหน้าจอ
-- **Speech Recognition**: เมื่อเลือกถอดเสียงด้วย Apple Speech
+- **Speech Recognition**: เมื่อเลือกถอดเสียงด้วย Apple Speech กล่องของ macOS เขียนว่าเสียงอาจถูกส่งไป Apple ซึ่งเป็นข้อความมาตรฐาน แอปนี้สั่งให้ถอดเสียงในเครื่องเท่านั้น
 
 ## อะไรออกอินเทอร์เน็ตบ้าง
 
