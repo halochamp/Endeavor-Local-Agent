@@ -16,23 +16,28 @@
 |---|---|
 | ชิป | Apple Silicon (M1 ขึ้นไป) ใช้กับ Mac ที่เป็น Intel ไม่ได้ |
 | macOS | 15 ขึ้นไป |
-| RAM | 16 GB ขึ้นไป |
-| พื้นที่ว่าง | ราว 3 GB สำหรับแอป และ 6–50 GB สำหรับโมเดลที่เลือก |
+| RAM | 16 GB ขึ้นไป (8 GB เปิดได้ แต่ใช้ได้แค่โมเดลเล็กสุด Qwen3.5 2B) |
+| พื้นที่ว่าง | ราว 3 GB สำหรับแอป และ 2–50 GB สำหรับโมเดลที่เลือก (Qwen3.8 Flash-Next ใช้ 93 GB) |
 
 ## ติดตั้ง
 
 1. เปิดไฟล์ `.dmg` แล้วลาก **Endeavor Local Agent** ไปที่ **Applications**
 2. เปิดแอปจาก Applications ครั้งแรก macOS จะเตือนว่าตรวจสอบผู้พัฒนาไม่ได้ เพราะแอปนี้ไม่ได้ลงทะเบียนกับ Apple กด **Done** (อย่ากด Move to Trash)
-3. เปิด **System Settings → Privacy & Security** เลื่อนลงจนเห็นชื่อ Endeavor Local Agent แล้วกด **Open Anyway** ใส่รหัสผ่านเครื่อง แล้วกด **Open Anyway** อีกครั้ง
+3. เปิด **System Settings → Privacy & Security** เลื่อนลงจนเห็นชื่อ Endeavor Local Agent แล้วกด **Open Anyway** จากนั้นจะมีกล่องยืนยันอีกครั้ง **ระวัง: ปุ่มสีน้ำเงินบนสุดคือ Move to Trash ซึ่งจะลบแอป** ให้กด **Open Anyway** ที่อยู่ด้านล่าง แล้วใส่รหัสผ่านเครื่อง
 4. ในแอป เปิดหน้า **Model** ตัวที่มีป้าย **แนะนำสำหรับเครื่องนี้** เหมาะกับ RAM ของคุณ กด **ดาวน์โหลด** เมื่อเสร็จแล้วกด **ใช้โมเดลนี้**
 
-ทำข้อ 2–3 ครั้งเดียวต่อหนึ่งเวอร์ชัน ก่อนเปิดตรวจได้ว่าไฟล์ตรงกับที่ผู้พัฒนาปล่อย: `shasum -a 256` ตามด้วยชื่อไฟล์ `.dmg` แล้วเทียบกับค่าที่ประกาศใน [หน้าดาวน์โหลด](https://haloendeavor.com/download/)
+ทำข้อ 2–3 ครั้งเดียวต่อหนึ่งเวอร์ชัน ก่อนเปิดตรวจได้ว่าไฟล์ตรงกับที่ผู้พัฒนาปล่อย เปิดแอป Terminal วางบรรทัดนี้ แล้วเทียบกับค่าที่ประกาศใน [หน้าดาวน์โหลด](https://haloendeavor.com/download/)
+
+```bash
+shasum -a 256 ~/Downloads/Endeavor-Local-Agent-*-arm64.dmg
+```
 
 ## เลือกโมเดลตาม RAM
 
 | RAM | แนะนำ |
 |---|---|
-| 16 GB | Qwen3.5 9B (โหลด 5.7 GB) หรือ Qwen4 35B แบบ SSD Stream (32 GB) |
+| 8 GB | Qwen3.5 2B (โหลด 2.3 GB) สำหรับงานง่ายๆ เครื่องนี้ต่ำกว่าขั้นต่ำของแอป และคำตอบผิดบ่อยกว่าตัวใหญ่ |
+| 16 GB | Qwen4 35B แบบ SSD Stream (โหลด 32 GB) หรือ Qwen3.5 9B (5.7 GB) ถ้าพื้นที่ไม่พอ |
 | 24 GB | Qwen4 35B แบบ SSD Stream หรือ Mistral 5 Nano 95B (50 GB ช้ากว่า) |
 | 32 GB | Qwen4 35B แบบ SSD Stream หรือ Mistral 5 Nano 95B |
 | 36 GB ขึ้นไป | ใช้ได้ทุกตัว รวมแบบ Low RAM ที่ตอบเร็วที่สุด |
@@ -40,8 +45,9 @@
 - **Low RAM** เก็บโมเดลไว้ใน RAM ทั้งตัว ตอบเร็วที่สุด
 - **SSD Stream** เก็บใน RAM เฉพาะส่วนที่กำลังใช้ ที่เหลืออ่านจาก SSD แอปปรับขนาดส่วนนี้ให้พอดีกับ RAM ของเครื่องเอง คำตอบเหมือนกันแต่ช้ากว่า
 - แอปใช้ RAM ได้ไม่เกิน RAM ของเครื่องลบ 2 GB ส่วนนั้นกันไว้ให้ macOS
-- ถ้า RAM ไม่พอ แอปจะเตือนและให้คุณเลือกว่าจะรันต่อหรือไม่ โมเดลที่ใหญ่กว่า RAM ของเครื่องจะถูกปิดไว้ เพราะทำให้เครื่องค้าง
+- ถ้า RAM ไม่พอ แอปจะเตือนและให้คุณเลือกว่าจะรันต่อหรือไม่ โมเดลที่ใหญ่กว่า RAM ของเครื่องจะโหลดและใช้ไม่ได้ เพราะทำให้เครื่องค้าง
 - Mistral 5 Nano 95B ใช้ได้เฉพาะเครื่องที่มี RAM 24 GB ขึ้นไป
+- Qwen3.8 Flash-Next (93 GB) เป็นแบบ SSD Stream ตัวใหญ่ที่สุด ใช้ได้ตั้งแต่ 16 GB แต่ตอบช้ากว่าตัวอื่น
 - โมเดลที่ชื่อมีคำว่า Uncensored ถูกถอดตัวกรองคำตอบออก คุณรับผิดชอบการใช้งานเอง
 
 ## สิทธิ์ที่ macOS จะถาม
@@ -56,6 +62,8 @@
 
 - ดาวน์โหลดโมเดลจาก Hugging Face เมื่อคุณกดโหลด
 - ค้นเว็บ เปิดเว็บ และอ่าน YouTube เมื่องานต้องใช้ (ปิดได้ในหน้าตั้งค่า)
+- ตรวจว่าเครื่องต่อเน็ตอยู่ไหม เพื่อแสดงจุดสีที่หัวหน้าต่าง: เปิดการเชื่อมต่อไปที่ `1.1.1.1`, `8.8.8.8` และ `9.9.9.9` (Cloudflare, Google, Quad9) ทุก 30 วินาทีตลอดที่เปิดแอป แล้วปิดทันที ไม่ส่งข้อมูลใดๆ แต่ผู้ให้บริการเหล่านี้เห็นที่อยู่ IP ของคุณ
+- ตรวจหารุ่นใหม่วันละครั้ง (ปิดได้ ดูหัวข้อ "อัปเดต" ด้านล่าง)
 - Telegram เมื่อคุณเปิดใช้เอง ข้อความจะผ่านเซิร์ฟเวอร์ของ Telegram
 
 แอปไม่เก็บสถิติการใช้งานและไม่ส่งข้อมูลให้ผู้พัฒนา
@@ -109,7 +117,7 @@ MCP server เป็นโปรแกรมที่รันในเครื
 A local AI assistant for Apple Silicon Macs (macOS 15 or later, 16 GB RAM or more). Models run on your Mac; nothing is sent to the developer.
 
 1. Drag the app to **Applications** and open it. macOS warns that it cannot verify the developer: press **Done**.
-2. Open **System Settings → Privacy & Security**, press **Open Anyway** next to Endeavor Local Agent, and confirm.
+2. Open **System Settings → Privacy & Security**, press **Open Anyway** next to Endeavor Local Agent, and confirm. **In the last dialog the blue button on top is Move to Trash: press the Open Anyway below it.**
 3. In the app, open **Model** and download a model that fits your RAM.
 
 Free for personal use. Commercial use needs a paid licence: **champoomwat@gmail.com**. See [EULA.md](EULA.md).

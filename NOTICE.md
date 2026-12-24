@@ -35,7 +35,7 @@ They are not part of the app. The terms are those of the publisher at the time o
 
 | Model | Licence | Note |
 |---|---|---|
-| Qwen4 35B, Qwen3.6 35B, Qwen3.5 9B | Apache 2.0 | |
+| Qwen4 35B, Qwen3.6 35B, Qwen3.5 9B, Qwen3.5 2B | Apache 2.0 | |
 | Qwen3.8 Flash-Next | Qwen Community License 1.0 | Commercial use in an AI work assistant business needs a licence from Qwen |
 | Mistral 5 Nano 95B | Mistral 5 Ecosystem Open-Weight License | Separate licence needed for Model as a Service, or above USD 1 billion revenue |
 | Whisper large-v3-turbo | MIT | OpenAI |
