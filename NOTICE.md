@@ -13,6 +13,10 @@ Endeavor Local Agent contains the software below. Each part stays under its own 
 | Python 3.11 (python-build-standalone) | PSF 2.0 | <https://github.com/astral-sh/python-build-standalone> |
 | MLX, mlx-vlm, mlx-audio, mlx-whisper | MIT | <https://github.com/ml-explore/mlx> |
 | AiiStream Q4 by apirathaiya, modified (SSD Stream) | Apache 2.0 | <https://github.com/apirathaiya/aiistream-q4> |
+| MCP-RagDoc and MCP-ImageGen (`servers/`), parts of RagDoc from pdfctx by Stanislav Verbytskyi (`servers/ragdoc/THIRD_PARTY_NOTICES.md`) | MIT | <https://github.com/halochamp> |
+| PDFium (`pypdfium2`) | BSD-3-Clause, Apache 2.0 | <https://pdfium.googlesource.com/pdfium> |
+| mflux 0.24 | MIT | <https://github.com/filipstrand/mflux> |
+| Thai fonts of the picture templates (Kanit, Sarabun, Prompt, Mitr, Itim, Charm and others) | SIL Open Font License 1.1 (`servers/imagegen/text_templates/fonts/OFL-*.txt`) | <https://fonts.google.com> |
 | Tauri and Rust libraries | MIT, Apache 2.0, MPL 2.0 and others (`licenses/rust.txt`) | <https://crates.io> |
 | marked, highlight.js, DOMPurify | MIT, BSD-3-Clause, Apache 2.0 or MPL 2.0 | <https://www.npmjs.com> |
 
@@ -40,4 +44,6 @@ They are not part of the app. The terms are those of the publisher at the time o
 | Mistral 5 Nano 95B | Mistral 5 Ecosystem Open-Weight License | Separate licence needed for Model as a Service, or above USD 1 billion revenue |
 | Whisper large-v3-turbo | MIT | OpenAI |
 | OmniVoice | CC-BY-NC | No commercial use |
-| Drama-3 Thai Max | Fish Audio Community License 1.0 | **Built with Fish Audio**. Commercial use is free below USD 500,000 yearly revenue |
+| Qwen Image 2.1 (4-bit by mlx-community), Qwen-Image-2.1-Lightning by lightx2v | Qwen Research License | No commercial use |
+| paraphrase-multilingual-MiniLM-L12-v2, full weights | Apache 2.0 | sentence-transformers |
+| Drama-3 Thai Max and Turbo | Fish Audio Community License 1.0 | **Built with Fish Audio**. Commercial use is free below USD 500,000 yearly revenue |
